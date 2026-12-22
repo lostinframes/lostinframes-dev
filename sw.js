@@ -2,7 +2,7 @@
    Met l'app entière en cache (versionnée) pour qu'elle s'ouvre sans réseau.
    Une nouvelle version s'installe en attente : la page affiche « Nouvelle version · Recharger »,
    et elle ne prend la main qu'après ce clic (jamais de rechargement forcé). */
-const VERSION = '2e088f9cbe86';
+const VERSION = 'eec324eab633';
 const SCOPE = self.registration.scope;               // https://lostinframes.github.io/ ou .../dev/
 const CACHE = 'lif-app-' + SCOPE + '-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
@@ -23,6 +23,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (!url.href.startsWith(SCOPE)) return;                                  // TMDB, Firebase… : réseau normal
   if (!SCOPE.endsWith('/dev/') && url.href.startsWith(SCOPE + 'dev/')) return; // la prod ne touche pas au site de test
+  if (!SCOPE.includes('/lostinframes-dev/') && url.pathname.startsWith('/lostinframes-dev/')) return; // ni au nouveau site de test
   if (req.mode === 'navigate'){
     e.respondWith(caches.open(CACHE).then(c => c.match('index.html')).then(r => r || fetch(req)));
     return;
@@ -31,7 +32,7 @@ self.addEventListener('fetch', e => {
 });
 
 // ----- notification du matin : sorties du jour préparées par l'app (IndexedDB « mediatheque », clé lif_notif_plan) -----
-function idb(){ return new Promise((res, rej) => { const r = indexedDB.open('mediatheque'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+function idb(){ return new Promise((res, rej) => { const r = indexedDB.open('mediatheque-test'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
 function idbGet(d, k){ return new Promise((res, rej) => { if (!d.objectStoreNames.contains('cache')) return res(null); const r = d.transaction('cache').objectStore('cache').get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
 function idbSet(d, k, v){ return new Promise(res => { const tx = d.transaction('cache', 'readwrite'); tx.objectStore('cache').put(v, k); tx.oncomplete = tx.onerror = () => res(); }); }
 async function morningNotif(){

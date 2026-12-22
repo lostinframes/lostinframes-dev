@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lost in Frames · tes films, séries et animes</title>
+<title>Lost in Frames (test)</title>
 <meta name="description" content="Appli gratuite pour suivre tes films, séries et animes : ce que tu as vu, l'épisode où tu en es, les prochaines sorties. Tout reste sur ton appareil, sans pub.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://lostinframes.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lost in Frames">
@@ -1235,6 +1236,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = EXPORTS;
 root.ScanLogic = EXPORTS;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script>
+/* Espace de travail : 'prod' (lostinframes.github.io) ou 'test' (site de test, dépôt lostinframes-dev).
+   Le test a sa propre base Firebase et son propre stockage dans le navigateur : rien ne s'y mélange avec la prod. */
+const LIF_ENV = 'test';
+const LIF_FIREBASE = {apiKey: 'AIzaSyDbhi6UafDzjlzo38NEmaBD5WRjtBSOgjQ', projectId: 'lost-in-frames-test'};
+const lifNom = n => LIF_ENV === 'test' ? n + '-test' : n;
+</script>
 <script>/* Lost in Frames · chiffrement de bout en bout (Web Crypto uniquement, aucune bibliothèque).
  *
  *  - Clé de données : AES-GCM 256 bits, tirée au hasard sur l'appareil à l'inscription. Elle chiffre tous les paquets.
@@ -1372,7 +1380,8 @@ root.LIFCrypto = API;
  */
 (function(root){
 "use strict";
-const CONFIG = {apiKey: 'AIzaSyB4-t2piHYyJA267NwIBHfAlIMwAjr-Kvo', projectId: 'lost-in-frames'};
+// base de prod ; le site de test fournit la sienne (LIF_FIREBASE, injectée par build.py, ou par la page du hub de test)
+const CONFIG = (typeof LIF_FIREBASE !== 'undefined' && LIF_FIREBASE) || {apiKey: 'AIzaSyB4-t2piHYyJA267NwIBHfAlIMwAjr-Kvo', projectId: 'lost-in-frames'};
 // tests uniquement : root.LIF_FIREBASE_EMULATOR = {auth: 'http://127.0.0.1:9099', firestore: 'http://127.0.0.1:8080'}
 const emu = () => root.LIF_FIREBASE_EMULATOR || null;
 const authUrl = m => (emu() ? emu().auth + '/' : 'https://') + 'identitytoolkit.googleapis.com/v1/accounts:' + m + '?key=' + CONFIG.apiKey;
@@ -1887,7 +1896,7 @@ root.LIFAccount = API;
    (jamais effacées : l'ancienne copie reste en place). */
 (function(){
   "use strict";
-  const DB_NAME = 'lostinframes', STORE = 'kv', KEYS_STORE = 'keys';
+  const DB_NAME = lifNom('lostinframes'), STORE = 'kv', KEYS_STORE = 'keys';
   const mem = new Map();
   const pending = new Map();
   let dbp = null, flushTimer = null, failing = false;
@@ -1959,7 +1968,7 @@ root.LIFAccount = API;
       c.onerror = () => rej(c.error);
     });
     for (const [k, v] of all) mem.set(k, v);
-    if (!all.has('lif_kv_migrated')){
+    if (!all.has('lif_kv_migrated') && LIF_ENV !== 'test'){
       let n = 0;
       try{
         for (let i = 0; i < localStorage.length; i++){
@@ -2236,7 +2245,7 @@ let dbPromise = null;
 function db(){
   if (!dbPromise){
     dbPromise = new Promise((resolve, reject) => {
-      const req = indexedDB.open('mediatheque', 2);
+      const req = indexedDB.open(lifNom('mediatheque'), 2);
       req.onupgradeneeded = () => {
         const d = req.result;
         if (!d.objectStoreNames.contains('handles')) d.createObjectStore('handles');
@@ -6509,7 +6518,7 @@ document.addEventListener('click', e => {
 // ---------- Barre d'outils ----------
 const tabScroll = {};
 // ---------- Rester où on était après une actualisation (onglet, filtre, défilement, fiche ouverte) ----------
-const VIEW_KEY = 'lif_view';
+const VIEW_KEY = lifNom('lif_view');
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 let viewRestored = false;
 function saveView(){
