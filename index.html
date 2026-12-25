@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/RZEDCdAdy/+FCI7cG0aPCVn0nufD/oo0QSJJRFB57I=' 'sha256-7icPGE/zebxbl7ts5eobElDHyPH0Ge5eW9slOJHA0BA=' 'sha256-G6iWpbTJa0BQJRZzxlRh2QE8K3DSczipTH3DsG19YqM=' 'sha256-Tp2Yi1kFTVdIshH3Lc9mNSvdMaSRR0PJCVj110CCkBU=' 'sha256-VnQxzwHXPYa1h4XYqM7sw9N8/M/JJKw2my3O5NAkiCw=' 'sha256-cRfqFC+5dpch5TfiDDC/0+fJU6xSZg4UIRLDbqVpRgE=' 'sha256-fX1gafboS+yRO2LBfCucogX6WvFhVyEAatgmMvib9o4=' 'sha256-wXIEqbOuh3xnAcABRTYPQ7CS73DJHfkxmUh9lE9C/is=' 'sha256-xwNW7uz634q1alju16oN/3CT/GRK5QQ3xdVNgFX3LhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://api.themoviedb.org https://image.tmdb.org https://www.wikidata.org https://fr.wikipedia.org https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/RZEDCdAdy/+FCI7cG0aPCVn0nufD/oo0QSJJRFB57I=' 'sha256-7icPGE/zebxbl7ts5eobElDHyPH0Ge5eW9slOJHA0BA=' 'sha256-IlNR4tH4Xfnqt4fFOQYqXyROp/e0IdpXpl6gicz4RN0=' 'sha256-Tp2Yi1kFTVdIshH3Lc9mNSvdMaSRR0PJCVj110CCkBU=' 'sha256-VnQxzwHXPYa1h4XYqM7sw9N8/M/JJKw2my3O5NAkiCw=' 'sha256-cRfqFC+5dpch5TfiDDC/0+fJU6xSZg4UIRLDbqVpRgE=' 'sha256-oAzhyUkkNLyZ7rMw3+pFdfMOK7xtD5sW3PEwPhMhcLE=' 'sha256-wXIEqbOuh3xnAcABRTYPQ7CS73DJHfkxmUh9lE9C/is=' 'sha256-xwNW7uz634q1alju16oN/3CT/GRK5QQ3xdVNgFX3LhQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.tmdb.org; font-src 'self'; connect-src 'self' https://api.themoviedb.org https://image.tmdb.org https://www.wikidata.org https://fr.wikipedia.org https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lost in Frames (test)</title>
 <meta name="description" content="Appli gratuite pour suivre tes films, séries et animes : ce que tu as vu, l'épisode où tu en es, les prochaines sorties. Tout reste sur ton appareil, sans pub.">
@@ -205,7 +205,6 @@
   .stars{display:inline-flex; gap:2px; font-size:18px; cursor:pointer; vertical-align:middle;}
   .stars span{color:#3a4050; transition:color .1s;}
   .stars span.on{color:var(--gold);}
-  .community{margin-top:2px;} .community .c-avg{color:var(--gold);}
   .quotes{margin-top:6px;font-size:14px;} .q-list{display:flex;flex-direction:column;gap:4px;margin-bottom:4px;}
   .q-item{display:flex;gap:8px;align-items:baseline;} .q-text{font-style:italic;flex:1;} .q-mine .q-text{color:var(--gold);}
   .q-heart{background:none;border:0;color:var(--muted,#999);cursor:pointer;font-size:13px;padding:0 4px;white-space:nowrap;} .q-heart.on{color:#e0567a;}
@@ -797,13 +796,13 @@
   .fiche .show-head h2{margin:0; padding-right:30px; font-size:clamp(28px, 3.4vw, 42px); line-height:1.08; text-wrap:balance;}
   .fi-accroche{margin-top:-4px; color:var(--soft); font-size:15px;} .fi-accroche:empty{display:none;}
   .fi-infos{display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; color:var(--soft);} .fi-infos > :empty{display:none;}
-  .fi-note{padding:3px 9px; border-radius:7px; background:var(--gold); color:var(--on-gold); font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums;}
+  .fi-note{white-space:nowrap; padding:3px 9px; border-radius:7px; background:var(--gold); color:var(--on-gold); font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums;}
   .fiche .overview{max-width:74ch; max-height:none; overflow:visible; font-size:14.5px; line-height:1.6;}
   .fiche .overview.court{display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; cursor:pointer;}
   .fi-actes{display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:3px;} .fi-actes .btn{min-height:42px; padding:0 18px; border-radius:12px; font-size:14px;} .fi-actes .rond-btn{width:42px; height:42px; border-radius:12px;}
   .fi-actes .rond-btn.is-wish{background:color-mix(in srgb, var(--pink) 20%, transparent); border-color:var(--pink); color:#f39abd;} html[data-moment=light] .fi-actes .rond-btn.is-wish{color:var(--pink);}
   .fi-actes .rond-btn.fait{animation:none;} .fi-actes .points{font-size:20px; letter-spacing:1px; line-height:1;}
-  .fi-moi{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; color:var(--muted);} .fi-moi .community{margin:0;}
+  .fi-moi{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; color:var(--muted);} .fi-note:empty{display:none;} .note-lif{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px;} .note-lif b{color:var(--text);}
   .options{font-size:13px;} .options .detail-acts{margin:0;} .options .count{margin-top:8px; word-break:break-all;}
   /* une partie de la fiche à la fois */
   .volets{display:flex; gap:26px; overflow-x:auto; scrollbar-width:none; margin:20px 0 22px; border-bottom:1px solid var(--fil);} .volets::-webkit-scrollbar{display:none;}
@@ -1083,7 +1082,7 @@
 <footer>
   <nav class="liens" aria-label="Pied de page"><a href="https://www.leetchi.com/fr/c/bivouac88-4670104" target="_blank" rel="noopener">Soutenir</a><a href="https://lostbutfree.github.io/suivre/" target="_blank" rel="noopener">Être prévenu</a><a href="https://lostbutfree.github.io/vie-privee/" target="_blank" rel="noopener">Vie privée</a></nav>
   <nav class="espaces" aria-label="Les trois espaces"><a data-hub="" href="https://lostbutfree.github.io/"><img src="icons/pied-lost-but-free.webp" alt="" width="18" height="18">Lost but Free</a><a href="./" aria-current="page"><img src="icons/pied-lost-in-frames.webp" alt="" width="18" height="18">Lost in Frames</a><a data-hub="radio/" href="https://lostbutfree.github.io/radio/"><img src="icons/pied-lost-in-waves.webp" alt="" width="18" height="18">Lost in Waves</a></nav>
-  Made with ♥ by Tito <span title="Version de l'app">(v2.2.9.1)</span>
+  Made with ♥ by Tito <span title="Version de l'app">(v2.2.9.2)</span>
   <p class="origine"><a class="logo-tmdb" href="https://www.themoviedb.org/" target="_blank" rel="noopener" aria-label="TMDB, The Movie Database"><svg viewBox="0 3 24 18" width="35" height="26" aria-hidden="true"><path fill="currentColor" d="M6.62 12a2.291 2.291 0 0 1 2.292-2.295h-.013A2.291 2.291 0 0 1 11.189 12a2.291 2.291 0 0 1-2.29 2.291h.013A2.291 2.291 0 0 1 6.62 12zm10.72-4.062h4.266a2.291 2.291 0 0 0 2.29-2.291 2.291 2.291 0 0 0-2.29-2.296H17.34a2.291 2.291 0 0 0-2.291 2.296 2.291 2.291 0 0 0 2.29 2.29zM2.688 20.645h8.285a2.291 2.291 0 0 0 2.291-2.292 2.291 2.291 0 0 0-2.29-2.295H2.687a2.291 2.291 0 0 0-2.291 2.295 2.291 2.291 0 0 0 2.29 2.292zm10.881-6.354h.81l1.894-4.586H15.19l-1.154 3.008h-.013l-1.135-3.008h-1.154zm4.208 0h1.011V9.705h-1.011zm2.878 0h3.235v-.93h-2.223v-.933h1.99v-.934h-1.99v-.855h2.107v-.934h-3.112zM1.31 7.941h1.01V4.247h1.31v-.895H0v.895h1.31zm3.747 0h1.011V5.959h1.958v1.984h1.011v-4.59h-1.01v1.711H6.061V3.351H5.057zm5.348 0h3.242v-.933H11.41v-.934h1.99v-.933h-1.99v-.856h2.107v-.934h-3.112zM.162 14.296h1.005v-3.52h.013l1.167 3.52h.765l1.206-3.52h.013v3.52h1.011v-4.59H3.82L2.755 12.7h-.013L1.686 9.705H.156zm14.534 6.353h1.641a3.188 3.188 0 0 0 .98-.149 2.531 2.531 0 0 0 .824-.437 2.123 2.123 0 0 0 .567-.713 2.193 2.193 0 0 0 .223-.983 2.399 2.399 0 0 0-.218-1.07 1.958 1.958 0 0 0-.586-.716 2.405 2.405 0 0 0-.873-.392 4.349 4.349 0 0 0-1.046-.13h-1.519zm1.013-3.656h.596a2.26 2.26 0 0 1 .606.08 1.514 1.514 0 0 1 .503.244 1.167 1.167 0 0 1 .34.412 1.28 1.28 0 0 1 .13.587 1.546 1.546 0 0 1-.13.658 1.127 1.127 0 0 1-.347.433 1.41 1.41 0 0 1-.518.238 2.797 2.797 0 0 1-.649.07h-.538zm4.686 3.656h1.88a2.997 2.997 0 0 0 .613-.064 1.735 1.735 0 0 0 .554-.214 1.221 1.221 0 0 0 .402-.39 1.105 1.105 0 0 0 .155-.606 1.188 1.188 0 0 0-.071-.415 1.01 1.01 0 0 0-.204-.34 1.087 1.087 0 0 0-.317-.24 1.297 1.297 0 0 0-.413-.13v-.012a1.203 1.203 0 0 0 .575-.366.962.962 0 0 0 .216-.648 1.081 1.081 0 0 0-.149-.603 1.022 1.022 0 0 0-.389-.354 1.673 1.673 0 0 0-.54-.169 4.463 4.463 0 0 0-.6-.041h-1.712zm1.011-3.734h.687a1.4 1.4 0 0 1 .24.022.748.748 0 0 1 .22.075.432.432 0 0 1 .16.147.418.418 0 0 1 .061.236.47.47 0 0 1-.055.233.433.433 0 0 1-.146.156.62.62 0 0 1-.204.084 1.058 1.058 0 0 1-.23.026h-.745zm0 1.835h.765a1.96 1.96 0 0 1 .266.02 1.015 1.015 0 0 1 .26.07.519.519 0 0 1 .204.152.406.406 0 0 1 .08.26.481.481 0 0 1-.06.253.519.519 0 0 1-.16.168.62.62 0 0 1-.217.09 1.155 1.155 0 0 1-.237.027H21.4z"/></svg></a>Affiches et informations : <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>. Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.</p>
 </footer>
 </div>
@@ -1619,7 +1618,7 @@ root.ScanLogic = EXPORTS;
    Le test a sa propre base Firebase et son propre stockage dans le navigateur : rien ne s'y mélange avec la prod. */
 const LIF_ENV = 'test';
 const LIF_FIREBASE = {apiKey: 'AIzaSyDbhi6UafDzjlzo38NEmaBD5WRjtBSOgjQ', projectId: 'lost-in-frames-test'};
-const LIF_VERSION = 'v2.2.9.1';   // numéro affiché en pied de page, à changer dans build.py
+const LIF_VERSION = 'v2.2.9.2';   // numéro affiché en pied de page, à changer dans build.py
 const lifNom = n => LIF_ENV === 'test' ? n + '-test' : n;
 // affiche introuvable : on la retire (remplace un « onerror » en ligne, interdit par la protection CSP)
 document.addEventListener('error', e => { const t = e.target; if (t && t.hasAttribute && t.hasAttribute('data-retirer-si-erreur')) t.remove(); }, true);
@@ -3025,25 +3024,40 @@ async function syncVotes(){
   finally { votesBusy = false; }
 }
 const ratingMem = new Map();   // moyenne gardée 6 h
+// Une seule note Lost in Frames par titre : la moyenne des votes, le tien compris. Seul à voter, c'est donc ta note.
+// Les étoiles montrent cette moyenne ; toucher une étoile vote (ou change ton vote).
+function voteEnvoye(k){
+  try{ const x = JSON.parse(KV.getItem(VOTES_SENT) || 'null'), s = LIFAccount.session(); return x && s && x.uid === s.uid && x.v && x.v[k] || 0; }catch(e){ return 0; }
+}
+function noteLIF(id, r){   // r.mienne : ton vote déjà compris dans la moyenne reçue ; on le remplace par celui d'ici, sans attendre l'envoi
+  const moi = noteOf(id);
+  if (!r) return {n: moi, c: moi ? 1 : 0, moi};
+  const c = Math.max(0, r.count - (r.mienne ? 1 : 0)), somme = c ? r.avg * r.count - r.mienne : 0, total = c + (moi ? 1 : 0);
+  return {n: total ? (somme + moi) / total : 0, c: total, moi};
+}
+function noteLIFHTML(id, r, commune){
+  const x = noteLIF(id, r), dit = n => n.toLocaleString('fr-FR', {maximumFractionDigits: 1});
+  const plus = r && r.seen > 1 ? ` · ${r.seen} l\u2019ont vu` : r && r.followers > 1 ? ` · ${r.followers} suivent` : '';
+  return `<span>${commune ? 'Lost in Frames' : 'Ma note'}</span> <span class="stars" data-stars="${esc(id)}" title="${x.moi ? `Ton vote : ${x.moi}/5. Touche une étoile pour le changer.` : 'Touche une étoile pour voter.'}">${[1, 2, 3, 4, 5].map(i => `<span data-note="${i}" class="${i <= Math.round(x.n) ? 'on' : ''}">★</span>`).join('')}</span>`
+    + (x.c ? ` <b>${dit(x.n)}/5</b>` : '') + (commune ? `<span class="count">${x.c ? `${x.c} vote${x.c > 1 ? 's' : ''}` : 'pas encore de vote'}${plus}</span>` : '');
+}
 async function fillCommunity(root){
   for (const el of (root || document).querySelectorAll('[data-crating]:not([data-done])')){
     el.dataset.done = '1';
     const k = el.dataset.crating;
     let r = ratingMem.get(k);
     if (!r || Date.now() - r.at > 6 * 3600000){
-      try{ const s = await LIFAccount.freshSession(); r = Object.assign({at: Date.now()}, await LIFSync.getRating(s, k)); ratingMem.set(k, r); }
-      catch(e){ el.remove(); continue; }
+      try{ const s = await LIFAccount.freshSession(), mienne = voteEnvoye(k); r = Object.assign({at: Date.now(), mienne}, await LIFSync.getRating(s, k)); ratingMem.set(k, r); }
+      catch(e){ el.innerHTML = noteLIFHTML(el.dataset.id, null, false); continue; }
     }
-    const fol = r.followers ? `<span class="count">${r.followers} ${r.followers > 1 ? 'personnes suivent' : 'personne suit'} · </span>` : '';
-    const seen = r.seen ? `<span class="count">${r.seen} ${r.seen > 1 ? 'l\u2019ont vu' : 'l\u2019a vu'} · </span>` : '';
-    el.innerHTML = `<span class="count">Communauté :</span> ${fol}${seen}` + (r.count ? `<b class="c-avg">★ ${r.avg.toLocaleString('fr-FR', {maximumFractionDigits: 1})}</b> <span class="count">· ${r.count} avis</span>`
-      : '<span class="count">pas encore d\u2019avis</span>');
+    el.innerHTML = noteLIFHTML(el.dataset.id, r, true);
   }
 }
 function communityHTML(id){
   const k = ratingKeyOf(id);
-  if (!k || !window.LIFAccount || !LIFAccount.session() || navigator.onLine === false) return '';
-  return `<div class="community" data-crating="${esc(k)}"><span class="count">Communauté : …</span></div>`;
+  if (!k || !shareNotesOn() || !window.LIFAccount || !LIFAccount.session() || navigator.onLine === false) return `<div class="note-lif">${noteLIFHTML(id, null, false)}</div>`;
+  const r = ratingMem.get(k);   // déjà lue : elle s'affiche tout de suite
+  return `<div class="note-lif" data-id="${esc(id)}" data-crating="${esc(k)}">${noteLIFHTML(id, r, true).replace(r ? /$^/ : 'pas encore de vote', '')}</div>`;
 }
 function repliquesHTML(id){
   const k = ratingKeyOf(id);
@@ -3133,10 +3147,6 @@ async function loadQuoteDay(){
 function quoteDayHTML(){
   if (!quoteDay || quoteDay.day !== TODAY){ setTimeout(() => loadQuoteDay(), 1500); return ''; }
   return `<section class="home-sec quote-day"><div class="qd-text">« ${esc(quoteDay.t)} »</div><div class="count">${esc(quoteDay.n)} · la réplique du jour de la communauté</div></section>`;
-}
-function starsHTML(id){
-  const n = noteOf(id);
-  return `<span class="stars" data-stars="${esc(id)}" title="Ma note">${[1, 2, 3, 4, 5].map(i => `<span data-note="${i}" class="${i <= n ? 'on' : ''}">★</span>`).join('')}</span>`;
 }
 function coverHTML(id, name, colorKey, icon, year, extra){
   const t = tmdb[id];
@@ -3897,7 +3907,7 @@ async function chargerExtra(k, id){
 // ---------- Morceaux communs aux trois fiches (film, série, titre de Découvrir) ----------
 const ANTI_SPOIL = 'lif_anti_spoil';   // « 0 » : les résumés des épisodes pas encore vus restent lisibles
 function antiSpoil(){ return KV.getItem(ANTI_SPOIL) !== '0'; }
-function noteTmdb(v){ return v ? `★ ${(+v).toLocaleString('fr-FR', {minimumFractionDigits: 1, maximumFractionDigits: 1})}` : ''; }
+function noteTmdb(v){ return v ? `TMDB ★ ${(+v).toLocaleString('fr-FR', {minimumFractionDigits: 1, maximumFractionDigits: 1})}/10` : ''; }
 function resumeHTML(txt, en, cls){ return txt ? `<div class="overview court${cls ? ' ' + cls : ''}">${en ? '<span class="tag">EN</span> ' : ''}${esc(txt)}</div>` : ''; }
 function boutonListe(on, act){ return `<button class="rond-btn${on ? ' is-wish' : ''}" ${act} aria-pressed="${on}" title="${on ? 'Dans ma liste' : 'Ajouter à ma liste'}" aria-label="Ma liste">♥</button>`; }
 function boutonOptions(ouvert){ return `<button class="rond-btn points" data-options aria-expanded="${ouvert}" title="Options" aria-label="Options">⋯</button>`; }
@@ -4449,7 +4459,7 @@ function renderShowPanel(){
       <div class="meta">
         <h2>${titreFiche(sh.name)}</h2>
         <div class="fi-accroche"></div>
-        <div class="fi-infos"><span class="fi-note" title="Note des spectateurs sur TMDB"></span>${(n => n ? `<span>${n} saison${n > 1 ? 's' : ''} · ${p.total + p.upcoming} épisodes</span>` : '')(v.groups.filter(g => g.counts).length)}${t.year ? `<span>${esc(t.year)}</span>` : ''}<span class="fi-genres"></span></div>
+        <div class="fi-infos">${(n => n ? `<span>${n} saison${n > 1 ? 's' : ''} · ${p.total + p.upcoming} épisodes</span>` : '')(v.groups.filter(g => g.counts).length)}${t.year ? `<span>${esc(t.year)}</span>` : ''}<span class="fi-genres"></span></div>
         ${resumeHTML(t.overview || (tvd && tvd.tv.ov), tvd && !t.overview && tvd.tv.ovEn)}
         ${tvd && tvd.tv.creators && tvd.tv.creators.length ? `<div><span class="count">Créée par</span> ${tvd.tv.creators.map(motCle).join(', ')}</div>` : ''}
         <div class="fi-actes">
@@ -4464,7 +4474,7 @@ function renderShowPanel(){
           ${sh.preview ? '' : animeButton(sh.id, sh.cat === 'animes')}
           <button class="btn ghost small" data-act="poster" data-id="${esc(sh.id)}">Changer l'affiche ou la série</button>
         </div></div>
-        <div class="fi-moi"><span>Ma note ${starsHTML(sh.id)}</span>${communityHTML(sh.id)}</div>
+        <div class="fi-moi"><span class="fi-note" title="Moyenne des votes du public sur TMDB"></span>${communityHTML(sh.id)}</div>
       </div>
     </div>
     <div class="volets-zone">
@@ -6311,7 +6321,7 @@ function renderFilmDetail(){
       <div class="meta">
         <h2>${titreFiche(stripYear(title))}</h2>
         <div class="fi-accroche"></div>
-        <div class="fi-infos"><span class="fi-note" title="Note des spectateurs sur TMDB">${noteTmdb(md && md.vote)}</span>${[year ? motCle(year) : '', md && md.rt ? duree(md.rt) : '', md && md.genres ? md.genres.map(g => motCle(g)).join(', ') : ''].filter(Boolean).map(x => `<span>${x}</span>`).join('')}</div>
+        <div class="fi-infos">${[year ? motCle(year) : '', md && md.rt ? duree(md.rt) : '', md && md.genres ? md.genres.map(g => motCle(g)).join(', ') : ''].filter(Boolean).map(x => `<span>${x}</span>`).join('')}</div>
         ${resumeHTML((md && md.overview) || t.overview, md && md.overview && md.ovEn, 'synopsis')}
         ${md && md.director && md.director.length ? `<div><span class="count">Réalisé par</span> ${md.director.map(motCle).join(', ')}</div>` : ''}
         ${md && md.cast && md.cast.length ? `<div class="avec-texte"><span class="count">Avec</span> ${esc(md.cast.join(', '))}</div>` : ''}
@@ -6332,7 +6342,7 @@ function renderFilmDetail(){
         </div>
         ${md && md.orig && SL.norm(md.orig) !== SL.norm(stripYear(title)) ? `<div class="count">Titre original : ${esc(md.orig)}</div>` : ''}
         ${it.path ? `<div class="count">${esc(it.path)} · ${esc(fmtSize(it.size))}</div>` : ''}</div>
-        <div class="fi-moi"><span>Ma note ${starsHTML(it.id)}</span>${communityHTML(it.id)}</div>
+        <div class="fi-moi"><span class="fi-note" title="Moyenne des votes du public sur TMDB">${noteTmdb(md && md.vote)}</span>${communityHTML(it.id)}</div>
         ${!md && tmdbKey() && t.tmdbId ? '<div class="count">Chargement des détails…</div>' : ''}
         ${!tmdbKey() ? '<div class="hint">Ajoute ta clé TMDB (« Affiches & infos », barre de gauche ou menu Plus) pour avoir le résumé, la durée, le réalisateur et les acteurs.</div>' : ''}
       </div>
@@ -8034,7 +8044,7 @@ function openDiscDetail(r, card){
       <div class="meta">
         <h2>${titreFiche(r.t)}</h2>
         <div class="fi-accroche"></div>
-        <div class="fi-infos"><span class="fi-note" title="Note des spectateurs sur TMDB"></span><span class="dd-meta">${esc(r.y || '')}</span><span class="fi-genres"></span></div>
+        <div class="fi-infos"><span class="fi-note" title="Moyenne des votes du public sur TMDB"></span><span class="dd-meta">${esc(r.y || '')}</span><span class="fi-genres"></span></div>
         ${pas ? `<div class="dd-date">Sortie le ${esc(fmtDate(r.d))} (${esc(countdown(r.d))})</div>` : ''}
         <div class="overview court synopsis">${esc(r.o || 'Pas de résumé disponible.')}</div>
         <div class="fi-actes">${pas ? '' : vu ? '<span class="btn ghost is-vu">✓ Vu</span>' : '<button class="btn" data-dact="seen">✓ Je l\'ai vu</button>'}${pas ? '<button class="btn" data-dact="wish">♥ Ma liste</button>' : boutonListe(false, 'data-dact="wish"')}</div>
