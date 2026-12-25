@@ -2,11 +2,11 @@
    Met l'app entière en cache (versionnée) pour qu'elle s'ouvre sans réseau.
    Une nouvelle version s'installe en attente : la page affiche « Nouvelle version · Recharger »,
    et elle ne prend la main qu'après ce clic (jamais de rechargement forcé). */
-const VERSION = 'e7809359adf2';
+const VERSION = '804525f8e36d';
 const SCOPE = self.registration.scope;               // https://lostinframes.github.io/ ou .../dev/
 const CACHE = 'lif-app-' + SCOPE + '-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/lost-but-free.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'polices/fraunces-latin.woff2'];
+  'icons/icon-192.png', 'icons/lost-but-free.png', 'icons/pied-lost-but-free.webp', 'icons/pied-lost-in-frames.webp', 'icons/pied-lost-in-waves.webp', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'polices/fraunces-latin.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))));
