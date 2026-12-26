@@ -1,6 +1,6 @@
 {
-  "name": "Lost in Frames (test)",
-  "short_name": "LIF test",
+  "name": "Lost in Frames",
+  "short_name": "Lost in Frames",
   "description": "Films, séries et animes : ce que tu as vu, ce que tu veux voir, même sans réseau.",
   "lang": "fr",
   "start_url": "./",
